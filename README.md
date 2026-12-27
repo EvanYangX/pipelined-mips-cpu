@@ -1,6 +1,6 @@
-# LoongMIPS-CPU
+# LoongMIPS · A five-stage MIPS CPU in Verilog
 
-English · [简体中文](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md) · [EvanYangX/pipelined-mips-cpu](https://github.com/EvanYangX/pipelined-mips-cpu)
 
 A 32-bit, five-stage MIPS processor built in Verilog for a computer architecture course. The [decoder](func/sram/CTRL.v) covers 57 instructions. Two short simulations explore how the pipeline handles data dependencies and how the writeback trace aligns with the instruction stream.
 
@@ -22,9 +22,11 @@ During a hold, the PC and FD register keep their values and DE receives a bubble
 
 ## Run the hazard checks
 
-From the repository root with Icarus Verilog 11.0 and a POSIX shell, run the [15 directed cases](tests/hazard_tb.v).
+With Icarus Verilog 11.0 installed, use a POSIX shell to clone the repository and run the [15 directed cases](tests/hazard_tb.v).
 
 ```sh
+git clone https://github.com/EvanYangX/pipelined-mips-cpu.git
+cd pipelined-mips-cpu
 iverilog -g2005 -s hazard_tb -o /tmp/hazard.vvp func/sram/HZD.v tests/hazard_tb.v
 vvp /tmp/hazard.vvp
 ```

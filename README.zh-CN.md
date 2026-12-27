@@ -1,6 +1,6 @@
-# LoongMIPS-CPU
+# LoongMIPS · 用 Verilog 实现的五级流水线 MIPS 处理器
 
-[English](README.md) · 简体中文
+[English](README.md) · 简体中文 · [EvanYangX/pipelined-mips-cpu](https://github.com/EvanYangX/pipelined-mips-cpu)
 
 这是计算机组成与系统结构课程中用 Verilog 实现的 32 位五级流水线 MIPS 处理器。[译码器](func/sram/CTRL.v)覆盖 57 条指令。仓库中的两个仿真示例分别用于检查数据冒险处理逻辑，以及写回阶段的 PC 与指令是否对应。
 
@@ -22,9 +22,11 @@
 
 ## 运行冒险检测测试
 
-在仓库根目录使用 Icarus Verilog 11.0 和 POSIX Shell 运行[定向测试](tests/hazard_tb.v)。
+安装 Icarus Verilog 11.0 后，在 POSIX Shell 中克隆仓库并运行 [15 组定向测试](tests/hazard_tb.v)。
 
 ```sh
+git clone https://github.com/EvanYangX/pipelined-mips-cpu.git
+cd pipelined-mips-cpu
 iverilog -g2005 -s hazard_tb -o /tmp/hazard.vvp func/sram/HZD.v tests/hazard_tb.v
 vvp /tmp/hazard.vvp
 ```
