@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="1000" height="310" role="img" aria-labelledby="title desc">
+  <title id="title">LoongMIPS pipeline and operand forwarding</title>
+  <desc id="desc">FD, DE, EM and MW separate the five stages. Decode can receive selected values from execute, memory or writeback. Execute can receive values from memory or writeback.</desc>
+  <defs>
+    <marker id="right" orient="auto" markerWidth="5" markerHeight="5" refX="4" refY="2.5">
+      <path d="M0 0L5 2.5L0 5Z" fill="#435570"/>
+    </marker>
+    <marker id="up" orient="auto" markerWidth="5" markerHeight="5" refX="4" refY="2.5">
+      <path d="M0 0L5 2.5L0 5Z" fill="#087669"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="310" rx="12" fill="#f6f8fc"/>
+  <g fill="#183556">
+    <rect x="20" y="24" width="160" height="104" rx="10"/>
+    <rect x="220" y="24" width="160" height="104" rx="10"/>
+    <rect x="420" y="24" width="160" height="104" rx="10"/>
+    <rect x="620" y="24" width="160" height="104" rx="10"/>
+    <rect x="820" y="24" width="160" height="104" rx="10"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <g font-size="15" fill="#8cf1d9" font-weight="bold">
+      <text x="100" y="49">IF</text><text x="300" y="49">ID</text><text x="500" y="49">EX</text>
+      <text x="700" y="49">MEM</text><text x="900" y="49">WB</text>
+    </g>
+    <g font-size="20" fill="#fff" font-weight="bold">
+      <text x="100" y="79">Fetch</text><text x="300" y="79">Decode</text><text x="500" y="79">Execute</text>
+      <text x="700" y="79">Memory</text><text x="900" y="79">Writeback</text>
+    </g>
+    <g font-size="15" fill="#d7e4f6">
+      <text x="100" y="105">PC · I-SRAM</text><text x="300" y="105">RF · NPC</text>
+      <text x="500" y="105">ALU · MDU</text><text x="700" y="105">Load formatting</text>
+      <text x="900" y="105">RF data · CP0</text>
+    </g>
+    <g fill="#435570" font-size="14" font-weight="bold">
+      <text x="200" y="65">FD</text><text x="400" y="65">DE</text>
+      <text x="600" y="65">EM</text><text x="800" y="65">MW</text>
+    </g>
+    <g font-size="16" fill="#075e55" font-weight="bold" text-anchor="start">
+      <text x="24" y="179">EXT · PC + 8</text>
+      <text x="24" y="227">ALU · EXT · PC + 8</text>
+      <text x="24" y="275">Writeback data</text>
+    </g>
+  </g>
+  <g stroke="#435570" stroke-width="2.5" marker-end="url(#right)">
+    <path d="M180 78H216"/><path d="M380 78H416"/><path d="M580 78H616"/><path d="M780 78H816"/>
+  </g>
+  <g stroke="#087669" stroke-width="2.8" fill="none" marker-end="url(#up)">
+    <path d="M454 128V164Q454 173 445 173H351Q342 173 342 164V133"/>
+    <path d="M700 128V212Q700 221 691 221H309Q300 221 300 212V133"/>
+    <path d="M500 221V133"/>
+    <path d="M900 128V260Q900 269 891 269H267Q258 269 258 260V133"/>
+    <path d="M546 269V228M546 214V133"/>
+  </g>
+  <g fill="#087669">
+    <circle cx="500" cy="221" r="4.5"/><circle cx="546" cy="269" r="4.5"/>
+  </g>
+</svg>

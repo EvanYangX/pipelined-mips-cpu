@@ -1,30 +1,51 @@
-# MIPS流水线CPU
+# LoongMIPS-CPU
 
-## 内容列表
+English · [简体中文](README.zh-CN.md)
 
-- [背景](#背景)
-- [安装](#安装)
-- [开发环境](#开发环境)
-- [维护者](#维护者)
-- [使用许可](#使用许可)
+A 32-bit, five-stage MIPS processor built in Verilog for a computer architecture course. The [decoder](func/sram/CTRL.v) covers 57 instructions. Two short simulations explore how the pipeline handles data dependencies and how the writeback trace aligns with the instruction stream.
 
-## 背景
+## Pipeline and forwarding
 
-计算机组成与系统结构作业，完成一个具有57条指令的MIPS流水线CPU，目前通过龙芯杯团队赛功能测试的sram接口和axi接口。
+![Five pipeline stages with EX, MEM and WB bypass paths back to the operand selectors](docs/pipeline.svg)
 
-## 安装
+The [top module](func/sram/mycpu_top.v) resolves branches in decode and calculates memory addresses in execute. The [multiply/divide unit](func/sram/MDU.v) tracks HI/LO operations with a busy signal. [CP0 control](func/sram/CP0_Control.v) handles exceptions and pipeline flushes.
 
-龙芯杯nscscc2020年团队赛安装包
+**When is a loaded value ready?** The [hazard unit](func/sram/HZD.v) checks where each consumer needs its operand. Consider three alternatives immediately after `lw $1, 0($0)`.
 
-## 开发环境
+| Next instruction | Fetch holds | How the dependency resolves |
+| --- | ---: | --- |
+| `addu $2, $1, $3` | 1 | WB forwards the loaded word to EX. |
+| `beq $1, $0, target` | 2 | The comparison in ID waits for WB. |
+| `sw $1, 0($0)` | 0 | The store takes its data directly from the MEM result. |
 
-Vivado 2019.2
+During a hold, the PC and FD register keep their values and DE receives a bubble. The diagram shows the general operand paths. The store uses a separate bypass.
 
-## 维护者
+## Run the hazard checks
 
-[Evan Yang](https://github.com/EvanYangX)
+From the repository root with Icarus Verilog 11.0 and a POSIX shell, run the [15 directed cases](tests/hazard_tb.v).
 
+```sh
+iverilog -g2005 -s hazard_tb -o /tmp/hazard.vvp func/sram/HZD.v tests/hazard_tb.v
+vvp /tmp/hazard.vvp
+```
 
-## 使用许可
+Expected output is `PASS: 15 hazard checks`. These cases exercise stall and forwarding selections, including competing writes and HI/LO interlocks. They drive the hazard unit in isolation.
 
-[MIT](LICENSE) © Evan Yang
+### Open issue with the writeback trace
+
+The [full-core diagnostic](tests/trace_tb.v) supplies `addiu $1, $0, 7` at the reset address followed by NOPs.
+
+```sh
+iverilog -g2005 -s trace_tb -o /tmp/trace.vvp func/sram/*.v tests/trace_tb.v
+vvp /tmp/trace.vvp
+```
+
+Icarus 11.0 reports the correct register and data with `debug_wb_pc = 0x00000000` instead of `0xbfc00000`. The diagnostic exits with status 1 on this mismatch. Compilation also warns about port widths for `MEM_Out_EXC` in MDU and store_unit, and `sram_wen` in store_unit. The cause of the trace mismatch remains open.
+
+## SRAM and AXI
+
+[func/sram](func/sram) and [func/axi](func/axi) contain identical RTL. Compile one directory at a time. Both expose separate instruction and data SRAM ports on `mycpu_top`. An AXI system needs an external bridge.
+
+The original project notes report SRAM and AXI functional tests with the 2020 NSCSCC team package and Vivado 2019.2. The competition harness, reference traces and AXI bridge are absent from this snapshot. The full test suite, synthesis and timing have not been reproduced here.
+
+Maintained by [Evan](https://github.com/EvanYangX) · [MIT License](LICENSE)
